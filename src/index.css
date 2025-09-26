@@ -1,0 +1,78 @@
+/* src/index.css */
+@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+/* ---------- additions (ne cassent rien) ---------- */
+:root {
+  --bg: #0f131a;  /* thème (identique à ta bg-dot-grid) */
+  --fg: #e5e7eb;  /* texte par défaut doux */
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg); /* même couleur que ta grille sombre */
+  color: var(--fg);
+  font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* utilitaire équivalent à max-w-3xl mx-auto px-4 */
+.container-3xl {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;  /* px-4 */
+  padding-right: 1rem;
+}
+/* ---------- fin des additions ---------- */
+
+/* tu conserves ta classe pour forcer la police si besoin ponctuel */
+.font-typewriter {
+  font-family: "Source Code Pro", monospace;
+}
+
+/* === Motif à petits points : version sombre (night blue) === */
+.bg-dot-grid {
+  /* fond nuit bleutée */
+  background-color: #0f131a;
+
+  /* deux couches de points pour un rendu doux et régulier */
+  background-image:
+    radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+
+  /* décalage léger entre les couches pour remplir la grille */
+  background-position: 0 0, 20px 20px;
+
+  /* espacement des points (taille de la grille) */
+  background-size: 40px 40px, 40px 40px;
+
+  background-repeat: repeat;
+  background-attachment: fixed; /* effet plus stable au scroll */
+}
+
+/* cacher la scrollbar (optionnel) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* === Variante claire (si tu veux coller exactement à l’image) ===
+.bg-dot-grid-light {
+  background-color: #dfe3e8;
+  background-image:
+    radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-position: 0 0, 20px 20px;
+  background-size: 40px 40px, 40px 40px;
+}
+*/
