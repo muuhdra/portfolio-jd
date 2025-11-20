@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { render } from "react-dom";
+import React, { useEffect, useState, useMemo } from "react";
 
 const Hero = () => {
   const [now, setNow] = useState(new Date());
@@ -10,35 +9,30 @@ const Hero = () => {
     return () => clearInterval(t);
   }, []);
 
-  // heure de Manille (PHT)
-  const fmt = new Intl.DateTimeFormat("en-PH", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: "Asia/Manila",
-  });
-  const timeStr = fmt.format(now); // ex: "10:42 PM"
+  // heure de Manille (PHT) - mémorisé pour éviter les recalculs inutiles
+  const timeStr = useMemo(() => {
+    const fmt = new Intl.DateTimeFormat("en-PH", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "Asia/Manila",
+    });
+    return fmt.format(now);
+  }, [now]);
 
-  // nuit si < 6h ou >= 18h à Manille
-  const hoursInManila = Number(
-    new Intl.DateTimeFormat("en-PH", { hour: "2-digit", hour12: false, timeZone: "Asia/Manila" })
-      .format(now)
-  );
-  const isNight = hoursInManila < 6 || hoursInManila >= 18;
+  // nuit si < 6h ou >= 18h à Manille - mémorisé
+  const isNight = useMemo(() => {
+    const hoursInManila = Number(
+      new Intl.DateTimeFormat("en-PH", { hour: "2-digit", hour12: false, timeZone: "Asia/Manila" })
+        .format(now)
+    );
+    return hoursInManila < 6 || hoursInManila >= 18;
+  }, [now]);
 
   return (
     <section className="mb-12">
       {/* Carte avec faux fond "map/texture" */}
-      <div
-        className="relative h-56 sm:h-64 rounded-xl overflow-hidden ring-1 ring-white/5 bg-[#0f131a]"
-        style={{
-          backgroundImage:
-            // deux couches de points + voile radial
-            "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundPosition: "0 0, 20px 20px",
-          backgroundSize: "40px 40px, 40px 40px",
-        }}
-      >
+      <div className="relative h-56 sm:h-64 rounded-xl overflow-hidden ring-1 ring-white/5 bg-[#0f131a] bg-dot-grid">
         {/* Dégradé sombre vers le bas pour la lisibilité du titre */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#0f131a]/20 to-[#0f131a]/80" />
 
@@ -62,7 +56,8 @@ const Hero = () => {
         {/* Photo en haut-droite (change la source si besoin) */}
         <img
           src="/image/moi.jpg"
-          alt="Profile"
+          alt="Jordi Dangoh, Data Engineer - Professional profile photo"
+          loading="lazy"
           className="absolute bottom-4 right-4 w-28 h-28 sm:w-32 sm:h-34 object-cover rounded-xl ring-1 ring-white/10 shadow-lg"
         />
 

@@ -1,31 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../pages/ProjectsPage";
-import { BsGithub } from "react-icons/bs";
-
-const Badge = ({ icon, children }) => (
-  <div className="flex items-center gap-1 text-[13px] leading-4 text-white/65">
-    <span className="inline-flex h-4 w-4 items-center justify-center">{icon}</span>
-    {children}
-  </div>
-);
-
-const DlIcon = (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-    <path d="M12 3a1 1 0 0 1 1 1v8.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4A1 1 0 0 1 8.707 10.293L11 12.586V4a1 1 0 0 1 1-1Zm-7 14a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z" />
-  </svg>
-);
-
-const StarIcon = (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-    <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21 12 17.27Z" />
-  </svg>
-);
+import { projects } from "../data/projects";
 
 function Card({ p }) {
   return (
-    <Link
-      to={`/projects/${p.slug}`}
+    <a
+      href={p.repo}
+      target="_blank"
+      rel="noopener noreferrer"
       className="
         flex-shrink-0 w-[240px] md:w-[240px]
         relative flex flex-col overflow-hidden
@@ -43,7 +25,7 @@ function Card({ p }) {
 
       {/* logo */}
       <div className="mt-10 mb-10 flex h-32 items-center justify-center">
-        <img src={p.logo} alt={`${p.name} logo`} className={`${p.logoClass} w-24 h-24 object-contain`} />
+        <img src={p.logo} alt={`${p.name} logo`} loading="lazy" className={`${p.logoClass} w-24 h-24 object-contain`} />
       </div>
 
       {/* titre + desc */}
@@ -53,7 +35,7 @@ function Card({ p }) {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/10 to-transparent" />
-    </Link>
+    </a>
   );
 }
 

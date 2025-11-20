@@ -35,11 +35,11 @@ const Work = () => {
       </p>
 
       <div className="text-right">
-        <a
-          href="#"
-          className="text-blue-400 hover:underline inline-flex items-center text-sm"
+        <button
+          onClick={() => window.dispatchEvent(new CustomEvent("open-contact"))}
+          className="text-blue-400 hover:underline inline-flex items-center text-sm cursor-pointer bg-transparent border-none"
         >
-          Read my CV
+          Contact me for my CV
           <svg className="w-4 h-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
             <path
               fillRule="evenodd"
@@ -47,7 +47,7 @@ const Work = () => {
               clipRule="evenodd"
             />
           </svg>
-        </a>
+        </button>
       </div>
     </section>
   );

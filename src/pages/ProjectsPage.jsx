@@ -1,58 +1,6 @@
-// src/pages/ProjectsPage.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-
-// ✅ Les projets vivent ici (et on les exporte si d'autres composants en ont besoin)
-export const projects = [
-  {
-    name: "SQL Data Warehouse",
-    description:
-      "modern data warehouse using SQL Server to consolidate sales data",
-    tags: ["SQL Server", "Data warehouse", "Docker", "ETL", "Power BI"],
-    repo: "https://github.com/Yan-242/sql-data-warehouse-project",
-    logo: "/assets/sql.png",
-    logoClass: "<h-18></h-18> w-auto",
-    stars: ".", // optionnel
-  },  {
-    name: "Exploratory data Analysis (EDA)",
-    description:
-      "Understand and cover data set information usig basic queries, data profiling...",
-    tags: ["Azure", "ADF", "Databricks", "Delta", "Power BI"],
-    repo: "https://github.com/Yan-242/data-lakehouse-project-1",
-    logo: "/assets/eda.png",
-    logoClass: "<h-18></h-18> w-auto",
-    stars: "—", // optionnel
-  },  {
-    name: "Data Lakehouse Azure – Project 1",
-    description:
-      "Modern data pipeline on Azure (ADLS Gen2, ADF, Databricks) using the Medallion Architecture.",
-    tags: ["Azure", "ADF", "Databricks", "Delta", "Power BI"],
-    repo: "https://github.com/Yan-242/data-lakehouse-project-1",
-    logo: "/assets/azure.png",
-    logoClass: "<h-18></h-18> w-auto",
-    stars: "—", // optionnel
-  },  {
-    name: "Data Lakehouse Azure – Project 1",
-    description:
-      "Modern data pipeline on Azure (ADLS Gen2, ADF, Databricks) using the Medallion Architecture.",
-    tags: ["Azure", "ADF", "Databricks", "Delta", "Power BI"],
-    repo: "https://github.com/Yan-242/data-lakehouse-project-1",
-    logo: "/assets/azure.png",
-    logoClass: "h-10 w-auto",
-    stars: "—", // optionnel
-  },
-  {
-    name: "Data Lakehouse Azure – Project 1",
-    description:
-      "Modern data pipeline on Azure (ADLS Gen2, ADF, Databricks) using the Medallion Architecture.",
-    tags: ["Azure", "ADF", "Databricks", "Delta", "Power BI"],
-    repo: "https://github.com/Yan-242/data-lakehouse-project-1",
-    logo: "/assets/azure.png",
-    logoClass: "<h-18></h-18> w-auto",
-    stars: "—", // optionnel
-  },
-  // ⬇︎ Ajoute tes autres projets ici...
-];
+import { projects } from "../data/projects";
 
 export default function ProjectsPage() {
   return (
@@ -79,6 +27,7 @@ export default function ProjectsPage() {
                   <img
                     src={p.logo}
                     alt={`${p.name} logo`}
+                    loading="lazy"
                     className={`${p.logoClass} shrink-0`}
                   />
                 )}
@@ -92,14 +41,14 @@ export default function ProjectsPage() {
                     {p.description}
                   </p>
 
-                  {/* ⭐ (optionnel, conservé si tu veux) */}
+                  {/* (optionnel, conservé si tu veux) */}
                   {p.stars && (
                     <div className="mt-3 text-xs text-white/50">
                       {p.stars} ⭐ ⭐
                     </div>
                   )}
 
-                  {/* 🏷️ Tags */}
+                  {/* Tags */}
                   {p.tags?.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {p.tags.map((t, i) => (
@@ -113,7 +62,7 @@ export default function ProjectsPage() {
                     </div>
                   )}
 
-                  {/* 🔗 View repo */}
+                  {/* View repo */}
                   {p.repo && (
                     <div className="mt-4">
                       <a

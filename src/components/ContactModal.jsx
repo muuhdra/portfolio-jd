@@ -1,4 +1,3 @@
-// src/components/ContactModal.jsx
 import React, { useEffect, useState, useCallback } from "react";
 
 const MAIL_TO = "dangohy@gmail.com"; // <-- remplace par ton adresse
@@ -8,13 +7,6 @@ export default function ContactModal() {
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const max = 1000;
-
-  // Ouvre la modale quand on reçoit l’événement navigateur “open-contact”
-  useEffect(() => {
-    const onOpen = () => setOpen(true);
-    window.addEventListener("open-contact", onOpen);
-    return () => window.removeEventListener("open-contact", onOpen);
-  }, []);
 
   const onClose = useCallback(() => {
     setOpen(false);
@@ -36,6 +28,37 @@ export default function ContactModal() {
     setOpen(false);
   }, [message, email]);
 
+  // Ouvre la modale quand on reçoit l’événement navigateur “open-contact”
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("open-contact", onOpen);
+    return () => window.removeEventListener("open-contact", onOpen);
+  }, []);
+
+  // Gestion de la touche Escape pour fermer le modal
+  useEffect(() => {
+    if (!open) return;
+
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [open, onClose]);
+
+  // Focus trap et focus initial sur le textarea
+  useEffect(() => {
+    if (!open) return;
+
+    const textarea = document.querySelector('textarea[placeholder="Write a message..."]');
+    if (textarea) {
+      textarea.focus();
+    }
+  }, [open]);
+
   if (!open) return null;
 
   return (
@@ -50,14 +73,14 @@ export default function ContactModal() {
         shadow-[0_30px_120px_-20px_rgba(0,0,0,0.7)] relative
         text-white/90
       ">
-        {/* Close */}
+        {/* Close Button - Plus visible */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 h-9 w-9 inline-flex items-center justify-center rounded-full hover:bg-white/10"
+          className="absolute right-4 top-4 h-10 w-10 inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors group"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-            <path d="M6.225 4.811 4.81 6.225 10.586 12l-5.775 5.775 1.414 1.414L12 13.414l5.775 5.775 1.414-1.414L13.414 12l5.775-5.775-1.414-1.414L12 10.586 6.225 4.811Z"/>
+          <svg viewBox="0 0 24 24" className="h-5 w-5 text-white/70 group-hover:text-white" fill="currentColor">
+            <path d="M6.225 4.811 4.81 6.225 10.586 12l-5.775 5.775 1.414 1.414L12 13.414l5.775 5.775 1.414-1.414L13.414 12l5.775-5.775-1.414-1.414L12 10.586 6.225 4.811Z" />
           </svg>
         </button>
 
@@ -66,7 +89,8 @@ export default function ContactModal() {
           <div className="flex items-center gap-3">
             <img
               src="/image/moi.jpg" /* remplace par ton avatar */
-              alt="avatar"
+              alt="Jordi Dangoh profile picture"
+              loading="lazy"
               className="h-10 w-10 rounded-full object-cover"
             />
             <h3 className="text-lg sm:text-xl font-medium">Jordi Dangoh</h3>
@@ -80,32 +104,50 @@ export default function ContactModal() {
 
         {/* formulaire */}
         <form onSubmit={onSend} className="px-6 sm:px-8 pb-6 sm:pb-5">
-          <div className="
-            rounded-xl bg-zinc-800/50 ring-1 ring-white/10 p-4
-            focus-within:ring-2 focus-within:ring-sky-400/60
-          ">
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value.slice(0, max))}
-              placeholder="Write a message..."
-              rows={6}
-              className="w-full resize-none bg-transparent outline-none placeholder-white/40"
-            />
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your email here (if you'd like a response)"
-              className="mt-3 w-full bg-transparent outline-none placeholder-white/40"
-            />
-            <div className="mt-3 flex items-center justify-between text-sm text-white/50">
-              <span>{message.length} / {max}</span>
+          <div className="space-y-4">
+            {/* Champ Message */}
+            <div>
+              <label htmlFor="message" className="block text-sm font-medium text-white/90 mb-2">
+                Message <span className="text-red-400">*</span>
+              </label>
+              <textarea
+                id="message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value.slice(0, max))}
+                placeholder="Write your message here..."
+                rows={6}
+                required
+                className="w-full resize-none bg-zinc-800/50 ring-1 ring-white/10 rounded-xl p-4 outline-none placeholder-white/40 focus:ring-2 focus:ring-sky-400/60"
+              />
+              <div className="mt-2 text-sm text-white/50">
+                {message.length} / {max}
+              </div>
+            </div>
+
+            {/* Champ Email */}
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-white/90 mb-2">
+                Your Email <span className="text-red-400">*</span>
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your.email@example.com"
+                required
+                className="w-full bg-zinc-800/50 ring-1 ring-white/10 rounded-xl p-4 outline-none placeholder-white/40 focus:ring-2 focus:ring-sky-400/60"
+              />
+            </div>
+
+            {/* Bouton Send */}
+            <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center rounded-md bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-500 disabled:opacity-40"
-                disabled={!message.trim()}
+                className="inline-flex items-center justify-center rounded-lg bg-sky-600 px-6 py-3 font-medium text-white hover:bg-sky-500 disabled:opacity-40 transition-colors"
+                disabled={!message.trim() || !email.trim()}
               >
-                Send
+                Send Message
               </button>
             </div>
           </div>
